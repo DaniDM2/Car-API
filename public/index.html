@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car API Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🚗 Car Management System</h1>
+    
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="brands">Brands</button>
+      <button class="tab-btn" data-tab="cars">Cars</button>
+    </div>
+
+    <!-- BRANDS TAB -->
+    <div id="brands" class="tab-content active">
+      <h2>Manage Brands</h2>
+      
+      <div class="form-section">
+        <h3>Add New Brand</h3>
+        <input type="text" id="brandName" placeholder="Brand Name" class="input">
+        <button onclick="addBrand()" class="btn btn-success">Add Brand</button>
+      </div>
+
+      <div class="filter-section">
+        <input type="text" id="brandFilter" placeholder="Search brands..." class="input" onkeyup="filterBrands()">
+        <select id="brandPageSize" class="input" onchange="resetBrandPagination(); loadBrands()">
+          <option value="5">5 per page</option>
+          <option value="10">10 per page</option>
+          <option value="20">20 per page</option>
+        </select>
+      </div>
+
+      <div class="list-section">
+        <h3>All Brands</h3>
+        <div id="brandsList" class="list"></div>
+      </div>
+
+      <div class="pagination">
+        <button onclick="prevBrandPage()" class="btn">← Previous</button>
+        <span id="brandPageInfo" class="page-info">Page 1</span>
+        <button onclick="nextBrandPage()" class="btn">Next →</button>
+      </div>
+    </div>
+
+    <!-- CARS TAB -->
+    <div id="cars" class="tab-content">
+      <h2>Manage Cars</h2>
+      
+      <div class="form-section">
+        <h3>Add New Car</h3>
+        <select id="carBrandId" class="input">
+          <option value="">Select Brand</option>
+        </select>
+        <input type="text" id="carModel" placeholder="Model" class="input">
+        <input type="number" id="carYear" placeholder="Year" class="input">
+        <input type="number" id="carPrice" placeholder="Price" step="0.01" class="input">
+        <input type="text" id="carColor" placeholder="Color" class="input">
+        <input type="number" id="carDoors" placeholder="Doors" class="input">
+        <input type="text" id="carEngineType" placeholder="Engine Type (Gasoline/Diesel/Electric)" class="input">
+        <button onclick="addCar()" class="btn btn-success">Add Car</button>
+      </div>
+
+      <div class="filter-section">
+        <input type="text" id="carModelFilter" placeholder="Search by model..." class="input" onkeyup="filterCars()">
+        <select id="carBrandFilter" class="input" onchange="filterCars()">
+          <option value="">All Brands</option>
+        </select>
+        <select id="carPageSize" class="input" onchange="resetCarPagination(); loadCars()">
+          <option value="5">5 per page</option>
+          <option value="10">10 per page</option>
+          <option value="20">20 per page</option>
+        </select>
+      </div>
+
+      <div class="list-section">
+        <h3>All Cars</h3>
+        <div id="carsList" class="list"></div>
+      </div>
+
+      <div class="pagination">
+        <button onclick="prevCarPage()" class="btn">← Previous</button>
+        <span id="carPageInfo" class="page-info">Page 1</span>
+        <button onclick="nextCarPage()" class="btn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for editing -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Edit</h2>
+      <div id="modalBody"></div>
+      <button onclick="saveEdit()" class="btn btn-success">Save</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
